@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 meses de nós ❤️</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- TELA DE INÍCIO -->
+  <div id="startScreen">
+    <button id="startButton">Toque para começar ❤️</button>
+  </div>
+
+  <!-- TÍTULO -->
+  <h1 id="romantic-title">6 meses de nós</h1>
+
+  <!-- ÁREA CENTRAL -->
+  <div id="center-area">
+    <canvas id="heart"></canvas>
+
+    <div id="phrase">
+      Meu lar é você
+    </div>
+  </div>
+
+  <!-- FOTOS -->
+  <div id="photos">
+    <img src="fotos/foto1.jpg" alt="Foto 1">
+    <img src="fotos/foto2.jpg" alt="Foto 2">
+    <img src="fotos/foto3.jpg" alt="Foto 3">
+  </div>
+
+  <!-- BOTÃO PARA PARTE FINAL -->
+  <button id="nextButton">Continuar Surpresa 💖</button>
+
+  <!-- MÚSICA -->
+  <audio id="music" loop>
+    <source src="musica1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SCRIPT PRINCIPAL -->
+  <script src="js/script.js"></script>
+
+  <!-- NAVEGAÇÃO PARA A CARTA -->
+  <script>
+    const nextButton = document.getElementById("nextButton");
+    nextButton.addEventListener("click", () => {
+      window.location.href = "carta.html";
+    });
+  </script>
+
+</body>
+</html>

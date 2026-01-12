@@ -1,0 +1,86 @@
+*,
+*::after,
+*::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark-color: #000;
+}
+
+body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--dark-color);
+    overflow: hidden;
+    perspective: 1000px;
+    position: relative;
+}
+
+/* ================= FUNDO ================= */
+.night {
+    position: fixed;
+    inset: 0;
+    z-index: 0;              /* sempre atrás de tudo */
+    pointer-events: none;
+    filter: blur(0.1vmin);
+    background-image:
+        radial-gradient(
+            ellipse at top,
+            transparent 0%,
+            var(--dark-color)
+        ),
+        radial-gradient(
+            ellipse at bottom,
+            var(--dark-color),
+            rgba(229, 145, 255, 0.2)
+        ),
+        repeating-linear-gradient(
+            220deg,
+            rgb(0, 0, 0) 0px,
+            rgb(0, 0, 0) 19px,
+            transparent 19px,
+            transparent 22px
+        );
+}
+
+/* ================= TEXTO FINAL ================= */
+.final-text {
+    position: absolute;
+    bottom: 40px;
+    z-index: 10;             /* acima das flores */
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeText 3s ease forwards;
+    animation-delay: 2s;
+    pointer-events: none;
+}
+
+/* ================= LINK INVISÍVEL (TELA TODA) ================= */
+.full-link {
+    position: fixed;
+    inset: 0;
+    z-index: 999;            /* acima de tudo */
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ================= ANIMAÇÃO DO TEXTO ================= */
+@keyframes fadeText {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

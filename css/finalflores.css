@@ -1,0 +1,113 @@
+/* ================= CONTÊINER ================= */
+.flowers {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6vmin;
+    width: 100%;
+    z-index: 2;
+}
+
+/* ================= FLOR BASE ================= */
+.flower {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+    animation: sway 6s ease-in-out infinite;
+    z-index: 3;
+}
+
+/* atrasos das flores da frente */
+.flower--1 { animation-delay: 0s; }
+.flower--2 { animation-delay: 1s; }
+.flower--3 { animation-delay: 2s; }
+.flower--4 { animation-delay: 3s; }
+.flower--5 { animation-delay: 4s; }
+.flower--6 { animation-delay: 5s; }
+
+/* ================= HASTE ================= */
+.flower__line {
+    width: 0.5vmin;
+    height: 30vmin;
+    background: linear-gradient(to top, #1b5e20, #4caf50);
+}
+
+/* ================= CABEÇA ================= */
+.flower__leafs {
+    position: relative;
+    width: 12vmin;
+    height: 12vmin;
+    margin-bottom: -1vmin; /* 🔑 encosta perfeitamente na haste */
+}
+
+/* pétalas */
+.flower__leaf {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5vmin;
+    height: 7vmin;
+    background: radial-gradient(circle at top, #3a010c, #7c0219);
+    border-radius: 50%;
+    transform-origin: center bottom;
+}
+
+/* 6 pétalas */
+.flower__leaf--1 { transform: translate(-50%, -100%) rotate(0deg); }
+.flower__leaf--2 { transform: translate(-50%, -100%) rotate(60deg); }
+.flower__leaf--3 { transform: translate(-50%, -100%) rotate(120deg); }
+.flower__leaf--4 { transform: translate(-50%, -100%) rotate(180deg); }
+.flower__leaf--5 { transform: translate(-50%, -100%) rotate(240deg); }
+.flower__leaf--6 { transform: translate(-50%, -100%) rotate(300deg); }
+
+/* centro */
+.flower__white-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.5vmin;
+    height: 2.5vmin;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* ================= ANIMAÇÃO ================= */
+@keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* ================================================= */
+/* ================= FLORES DE FUNDO ================= */
+/* ================================================= */
+
+.flower--bg {
+    position: absolute;
+    bottom: 0;
+    z-index: 1;
+    opacity: 0.5;
+    filter: blur(2.2px);
+    animation: none;
+}
+
+/* flor de fundo maior */
+.flower--bg .flower__leafs {
+    transform: scale(1.40);
+}
+
+/* haste menor */
+.flower--bg .flower__line {
+    height: 18vmin;
+    opacity: 0.7;
+}
+
+/* posições atrás, entre as da frente */
+.flower--bg1 { transform: translate(-19vmin, -9vmin) scale(2.0); }
+.flower--bg2 { transform: translate(-9vmin,  -8vmin) scale(2.0); }
+.flower--bg3 { transform: translate(0vmin,   -7vmin) scale(2.0); }
+.flower--bg4 { transform: translate(9vmin,   -8vmin) scale(2.0); }
+.flower--bg5 { transform: translate(19vmin,  -8vmin) scale(2.0); }
